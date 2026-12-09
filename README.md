@@ -1,8 +1,8 @@
 # lernkasten-Wirtschaftswissenschaften
 Für Marijana
 
-Lern-App für den Master in Wirtschaftswissenschaften: Lerneinheiten lesen, danach Fragen beantworten, falsche Antworten ausführlich erklärt und in einer Fehlerliste gesammelt. Dazu Karteikarten, Rechenaufgaben, Prüfungssimulation und Glossar Deutsch–Englisch.
+**Применети финансии – картотека за учење.** Апликација за учење на македонски јазик за магистерските студии „Применети финансии“: секоја лекција прво се чита, потоа следуваат прашања; погрешните одговори се објаснуваат уште еднаш и се собираат во листа на грешки. Плус картички по Лајтнер, задачи со решенија, симулација на испит и речник македонски–англиски.
 
-**Zur App:** https://hatamomid.github.io/lernkasten-Wirtschaftswissenschaften/
+**Кон апликацијата:** https://hatamomid.github.io/lernkasten-Wirtschaftswissenschaften/
 
-Der Lernfortschritt wird nur im eigenen Browser auf dem eigenen Gerät gespeichert.
+Напредокот се зачувува само во прелистувачот на сопствениот уред; со код може да се пренесе на друг уред.
