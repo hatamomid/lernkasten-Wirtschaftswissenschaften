@@ -239,6 +239,9 @@ sub,sup{line-height:0}
 .pl .en{display:block;color:var(--mute);font-size:14px}
 .pl small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
 .pl .btn{margin-top:10px}
+.psep{list-style:none;padding:18px 0 6px;border-top:1px solid var(--line);font-size:13.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.xtag{display:inline-block;margin-top:5px;padding:1px 8px;border-radius:6px;font-size:12.5px;font-weight:600;background:var(--sf);color:var(--mute)}
+.lit{font-size:14.5px;line-height:1.5;color:var(--mute);margin:0 0 10px;padding:8px 12px;border-left:3px solid var(--c);background:var(--sf);border-radius:0 8px 8px 0;max-width:68ch}
 .pexam{border-top:1px solid var(--line);padding:18px 0 4px}
 .pexam p{margin:0 0 10px;max-width:62ch}
 #v-modul.inl .mhead,#v-modul.inl .tabs,#v-modul.inl .wrap>.back{display:none}
@@ -443,10 +446,10 @@ const finishL=()=>{const P=PS,l=P.l,prev=S.p[l.id];P.ph='ende';S.p[l.id]={n:l.F.
 const pathHTML=m=>`<ol class="path">${m.L.map(l=>{const d=done(l),o=open(l),r=!!S.l[l.id],p=S.p[l.id],n=l.F.length;
  const st=d?`Завршено · ${p.r} од ${p.n} точни`:!o?`Прво заврши ја лекцијата ${l.i}`:r?`Прочитано · ${qcount(n)} чекаат`:`Читај, потоа ${qcount(n)}`;
  const bt=o?`<button class="btn${d?'':' pri'}" type="button" data-act="lopen" data-i="${l.i}">${d?'Повтори ја лекцијата':r?'Продолжи':'Почни ја лекцијата'}</button>`:'';
- return `<li class="pl ${d?'fin':o?'open':'lock'}"><span class="pn">${d?'✓':l.i+1}</span><div><b>${l.t}</b><span class="en">${l.en}</span><small>${st}</small>${bt}</div></li>`}).join('')}</ol><div class="pexam"><p class="mute">Сакаш да провериш колку знаеш од целиот предмет? Испитот влече 15 прашања од сите лекции.</p><button class="btn" type="button" data-act="exmod" data-id="${m.id}">Испит само од овој предмет</button></div>`;
+ return `${l.x&&(!l.i||!m.L[l.i-1].x)?'<li class="psep">Дополнителни лекции – надвор од задолжителната литература</li>':''}<li class="pl ${d?'fin':o?'open':'lock'}"><span class="pn">${d?'✓':l.i+1}</span><div><b>${l.t}</b><span class="en">${l.en}</span>${l.x?'<span class="xtag">дополнително</span>':''}<small>${st}</small>${bt}</div></li>`}).join('')}</ol><div class="pexam"><p class="mute">Сакаш да провериш колку знаеш од целиот предмет? Испитот влече 15 прашања од задолжителните лекции.</p><button class="btn" type="button" data-act="exmod" data-id="${m.id}">Испит само од овој предмет</button></div>`;
 const lessonHTML=()=>{const P=PS,l=P.l,m=P.m,n=l.F.length;
  const head=`<div class="lhead"><button class="lbtn" type="button" data-act="lclose">← Патека</button><span class="mute">${m.k} · Лекција ${l.i+1} од ${m.L.length}</span></div>`;
- if(P.ph==='lesen')return head+`<h2 class="ltitle">${l.t}</h2><p class="mute lsub">${l.en}</p>${S.l[l.id]&&n?'<button class="lbtn" type="button" data-act="lq">Директно на прашањата →</button>':''}<div class="lt">${l.h}</div><div class="ik-btns"><button class="btn pri big" type="button" data-act="lq">${n?'Прочитав – кон прашањата ('+n+')':'Прочитав – заврши ја лекцијата'}</button></div>`;
+ if(P.ph==='lesen')return head+`<h2 class="ltitle">${l.t}</h2><p class="mute lsub">${l.en}${l.x?' · дополнителна лекција':''}</p>${l.lit?`<p class="lit"><b>Литература:</b> ${l.lit}</p>`:''}${S.l[l.id]&&n?'<button class="lbtn" type="button" data-act="lq">Директно на прашањата →</button>':''}<div class="lt">${l.h}</div><div class="ik-btns"><button class="btn pri big" type="button" data-act="lq">${n?'Прочитав – кон прашањата ('+n+')':'Прочитав – заврши ја лекцијата'}</button></div>`;
  if(P.ph==='fragen'){const x=P.list[P.i],a=P.sel!==null;
   return head+`<div class="qbar"><span>${l.t}</span><span>Прашање ${P.i+1} од ${n}</span></div><div class="dots">${P.list.map((_,j)=>`<i class="${j<P.i||(j===P.i&&a)?(P.res[j]?'a':'w'):''}${j===P.i?' cur':''}"></i>`).join('')}</div><p class="qq">${x.f.q}</p><div class="opts">${x.o.map((o,j)=>optHTML(o,j,a?(o.c?'ok':j===P.sel?'bad':''):'','lopt',a)).join('')}</div>${a?fbHTML(x.f,x.o[P.sel].c)+`<div class="ik-btns"><button class="btn pri" type="button" data-act="lnext">${P.i+1<n?'Следно прашање':'Кон резултатот'}</button></div>`:''}`}
  const nx=m.L[l.i+1];
@@ -475,7 +478,7 @@ const fehlerHTML=()=>{if(RS)return reviewHTML();
 
 /* Испит */
 let EX=null;const SEL=new Set(M.map(m=>m.id));
-const pool=()=>ALLF.filter(f=>SEL.has(f.m.id));
+const pool=()=>ALLF.filter(f=>SEL.has(f.m.id)&&!f.l.x);
 const exHTML=()=>{
  if(!EX){const p=pool().length;return `<div class="chips" role="group" aria-label="Предмети за испитот">${M.map(m=>`<button class="chip" type="button" style="--c:${m.c}" aria-pressed="${SEL.has(m.id)}" data-act="exsel" data-id="${m.id}"><i></i>${m.t}</button>`).join('')}</div><p class="mute">${p} прашања во базата, се извлекуваат ${Math.min(15,p)}.${S.ex?' Најдобар резултат досега: '+S.ex.best+' %.':''}</p><button class="btn pri big" type="button" data-act="exgo"${p?'':' disabled'}>Започни испит</button>`}
  if(EX.done)return EX.res;
