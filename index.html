@@ -346,14 +346,14 @@ const S={name:'',k:{},q:{},l:{},a:{},days:[],ex:null,p:{},f:{},last:null};
 const load=hot=>{let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){d=null}if(!d&&hot&&typeof hot==='object'&&hot.k)d=hot;if(d&&typeof d==='object')for(const key of Object.keys(S))if(d[key]!==undefined&&d[key]!==null)S[key]=d[key]};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
-/* Студиската програма „Применети финансии“ (4+1) */
+/* Студиската програма „Применети финансии“ (4+1) – планот на Маријана:
+   задолжителни МФП и ММС, избрани КУ, КМФ и ДР (МСФИ не е избран). */
 const PLAN=[
  {id:'mfpi',s:1,o:1,t:'Меѓународни финансиски пазари и институции',en:'International Financial Markets and Institutions'},
  {id:'mms',s:1,o:1,t:'Меѓународен монетарен систем',en:'International Monetary System'},
  {id:'ku',s:1,o:0,t:'Корпоративно управување',en:'Corporate Governance'},
  {id:'kmf',s:1,o:0,t:'Квантитативни методи во финансии',en:'Quantitative Methods in Finance'},
  {id:'dr',s:1,o:0,t:'Државна ревизија',en:'State Audit'},
- {id:'msfi',s:1,o:0,t:'Меѓународни стандарди за финансиско известување',en:'International Financial Reporting Standards'},
  {id:'mnir',s:2,o:1,t:'Методологија на научно истражувачка работа',en:'Methodology of Scientific Research'},
  {id:'fm',s:2,o:1,t:'Финансиски менаџмент – средно ниво',en:'Financial Management – Intermediate Level'},
  {id:'mt',s:2,o:1,t:'Магистерски труд',en:"Master's Thesis"}];
